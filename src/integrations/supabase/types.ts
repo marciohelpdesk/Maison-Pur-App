@@ -21,6 +21,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -59,6 +60,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cleaner_name?: string
           cleaning_date?: string
@@ -130,6 +132,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -170,6 +173,7 @@ export type Database = {
           user_id: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           client_address?: string | null
@@ -231,6 +235,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category?: string
@@ -279,6 +284,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -338,6 +344,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           client_address?: string | null
@@ -414,6 +421,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           assigned_to?: string | null
@@ -494,6 +502,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -544,6 +553,7 @@ export type Database = {
           user_id: string
           wifi_password: string | null
         }
+        ComputedFields: never
         Insert: {
           access_code?: string | null
           address: string
@@ -605,6 +615,7 @@ export type Database = {
           p256dh: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -634,6 +645,7 @@ export type Database = {
           report_id: string
           room_id: string | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -673,25 +685,26 @@ export type Database = {
       }
       report_rooms: {
         Row: {
-          checklist: Json
+          checklist: NonNullable<Json>
           created_at: string
-          damages: Json
+          damages: NonNullable<Json>
           display_order: number
           id: string
-          lost_and_found: Json
+          lost_and_found: NonNullable<Json>
           name: string
           report_id: string
           room_type: string
           tasks_completed: number
           tasks_total: number
         }
+        ComputedFields: never
         Insert: {
-          checklist?: Json
+          checklist?: NonNullable<Json>
           created_at?: string
-          damages?: Json
+          damages?: NonNullable<Json>
           display_order?: number
           id?: string
-          lost_and_found?: Json
+          lost_and_found?: NonNullable<Json>
           name: string
           report_id: string
           room_type?: string
@@ -699,12 +712,12 @@ export type Database = {
           tasks_total?: number
         }
         Update: {
-          checklist?: Json
+          checklist?: NonNullable<Json>
           created_at?: string
-          damages?: Json
+          damages?: NonNullable<Json>
           display_order?: number
           id?: string
-          lost_and_found?: Json
+          lost_and_found?: NonNullable<Json>
           name?: string
           report_id?: string
           room_type?: string
@@ -725,7 +738,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string
           property_address: string
           property_id: string | null
@@ -735,10 +748,11 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string
           property_address?: string
           property_id?: string | null
@@ -751,7 +765,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string
           property_address?: string
           property_id?: string | null
@@ -773,6 +787,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           created_at?: string
@@ -801,6 +816,7 @@ export type Database = {
           member_user_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           created_at?: string
@@ -824,6 +840,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -840,15 +857,15 @@ export type Database = {
       }
       walkthroughs: {
         Row: {
-          areas: Json
+          areas: NonNullable<Json>
           client_email: string
           client_name: string
-          condition: Json
-          config: Json
+          condition: NonNullable<Json>
+          config: NonNullable<Json>
           created_at: string
           id: string
           notes: string
-          pricing: Json
+          pricing: NonNullable<Json>
           property_address: string
           property_id: string | null
           property_name: string
@@ -857,16 +874,17 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          areas?: Json
+          areas?: NonNullable<Json>
           client_email?: string
           client_name?: string
-          condition?: Json
-          config?: Json
+          condition?: NonNullable<Json>
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           notes?: string
-          pricing?: Json
+          pricing?: NonNullable<Json>
           property_address?: string
           property_id?: string | null
           property_name?: string
@@ -876,15 +894,15 @@ export type Database = {
           user_id: string
         }
         Update: {
-          areas?: Json
+          areas?: NonNullable<Json>
           client_email?: string
           client_name?: string
-          condition?: Json
-          config?: Json
+          condition?: NonNullable<Json>
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           notes?: string
-          pricing?: Json
+          pricing?: NonNullable<Json>
           property_address?: string
           property_id?: string | null
           property_name?: string
@@ -976,7 +994,7 @@ export type Database = {
         Returns: {
           created_at: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string
           property_address: string
           property_id: string | null
@@ -996,15 +1014,15 @@ export type Database = {
       get_walkthrough_by_token: {
         Args: { p_token: string }
         Returns: {
-          areas: Json
+          areas: NonNullable<Json>
           client_email: string
           client_name: string
-          condition: Json
-          config: Json
+          condition: NonNullable<Json>
+          config: NonNullable<Json>
           created_at: string
           id: string
           notes: string
-          pricing: Json
+          pricing: NonNullable<Json>
           property_address: string
           property_id: string | null
           property_name: string
@@ -1045,12 +1063,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1074,11 +1092,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1099,11 +1117,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1124,11 +1142,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1141,11 +1159,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
