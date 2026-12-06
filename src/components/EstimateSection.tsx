@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, Plus, Copy, Trash2, X, CalendarIcon, ExternalLink, ChevronRight, Receipt, Send, CheckCircle, XCircle, FileEdit } from 'lucide-react';
@@ -158,7 +159,7 @@ export const EstimateSection = ({ userId }: EstimateSectionProps) => {
   };
 
   const copyLink = (token: string) => {
-    navigator.clipboard.writeText(`https://maisonpur.lovable.app/estimate/${token}?v=${Date.now()}`);
+    navigator.clipboard.writeText(appUrl(`/estimate/${token}?v=${Date.now()}`));
     toast.success('Estimate link copied!');
   };
 
@@ -503,7 +504,7 @@ export const EstimateSection = ({ userId }: EstimateSectionProps) => {
                         <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => copyLink(est.public_token)} title="Copy link">
                           <Copy size={14} />
                         </Button>
-                        <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(`https://maisonpur.lovable.app/estimate/${est.public_token}`, '_blank')} title="View">
+                        <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(appUrl(`/estimate/${est.public_token}`), '_blank')} title="View">
                           <ExternalLink size={14} />
                         </Button>
                         <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg text-destructive hover:text-destructive" onClick={() => deleteEstimate.mutate(est.id)} title="Delete">

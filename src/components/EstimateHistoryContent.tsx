@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useEstimates } from '@/hooks/useEstimates';
@@ -30,7 +31,7 @@ export default function EstimateHistoryContent({ userId }: EstimateHistoryConten
   const pendingTotal = estimates.filter(e => e.status === 'sent').reduce((s, e) => s + Number(e.amount), 0);
 
   const copyLink = (token: string) => {
-    navigator.clipboard.writeText(`https://maisonpur.lovable.app/estimate/${token}?v=${Date.now()}`);
+    navigator.clipboard.writeText(appUrl(`/estimate/${token}?v=${Date.now()}`));
     toast.success('Estimate link copied!');
   };
 
@@ -166,7 +167,7 @@ export default function EstimateHistoryContent({ userId }: EstimateHistoryConten
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => copyLink(est.public_token)}>
                       <Copy size={13} />
                     </Button>
-                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(`https://maisonpur.lovable.app/estimate/${est.public_token}`, '_blank')}>
+                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(appUrl(`/estimate/${est.public_token}`), '_blank')}>
                       <ExternalLink size={13} />
                     </Button>
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg text-destructive hover:text-destructive" onClick={() => deleteEstimate.mutate(est.id)}>
