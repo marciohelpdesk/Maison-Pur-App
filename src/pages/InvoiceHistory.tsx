@@ -22,9 +22,10 @@ export default function InvoiceHistory() {
   const totalPending = invoices.filter(i => i.status === 'pending').reduce((s, i) => s + Number(i.amount), 0);
   const totalAll = totalPaid + totalPending;
 
-  const copyLink = (token: string) => {
-    navigator.clipboard.writeText(appUrl(`/invoice/${token}?v=${Date.now()}`));
-    toast.success('Invoice link copied!');
+  const copyLink = (token: string, lang: 'en' | 'es' = 'en') => {
+    const langParam = lang === 'es' ? '&lang=es' : '';
+    navigator.clipboard.writeText(appUrl(`/invoice/${token}?v=${Date.now()}${langParam}`));
+    toast.success(lang === 'es' ? 'Invoice link copied (Español)!' : 'Invoice link copied!');
   };
 
   return (
@@ -121,6 +122,9 @@ export default function InvoiceHistory() {
                     </Button>
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => copyLink(inv.public_token)}>
                       <Copy size={13} />
+                    </Button>
+                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg text-[10px] font-bold" onClick={() => copyLink(inv.public_token, 'es')} title="Copy link in Spanish (Español)">
+                      ES
                     </Button>
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(`/invoice/${inv.public_token}`, '_blank')}>
                       <ExternalLink size={13} />

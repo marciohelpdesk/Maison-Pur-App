@@ -137,9 +137,10 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
     );
   };
 
-  const copyLink = (token: string) => {
-    navigator.clipboard.writeText(appUrl(`/invoice/${token}?v=${Date.now()}`));
-    toast.success('Invoice link copied!');
+  const copyLink = (token: string, lang: 'en' | 'es' = 'en') => {
+    const langParam = lang === 'es' ? '&lang=es' : '';
+    navigator.clipboard.writeText(appUrl(`/invoice/${token}?v=${Date.now()}${langParam}`));
+    toast.success(lang === 'es' ? 'Invoice link copied (Español)!' : 'Invoice link copied!');
   };
 
   const recentInvoices = invoices.slice(0, 3);
@@ -417,6 +418,9 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
                     </Button>
                     <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => copyLink(inv.public_token)} title="Copy public link">
                       <Copy size={14} />
+                    </Button>
+                    <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg text-[10px] font-bold" onClick={() => copyLink(inv.public_token, 'es')} title="Copy link in Spanish (Español)">
+                      ES
                     </Button>
                     <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => window.open(appUrl(`/invoice/${inv.public_token}`), '_blank')} title="View invoice">
                       <ExternalLink size={14} />
