@@ -1,8 +1,8 @@
 import { appUrl } from '@/config/app';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, Plus, Copy, Trash2, CheckCircle, Clock, X, CalendarIcon, ExternalLink, ChevronRight, DollarSign, Receipt } from 'lucide-react';
-import { useInvoices, LineItem } from '@/hooks/useInvoices';
+import { FileText, Plus, Copy, Trash2, CheckCircle, Clock, X, CalendarIcon, ExternalLink, ChevronRight, Receipt, Pencil } from 'lucide-react';
+import { useInvoices, LineItem, Invoice } from '@/hooks/useInvoices';
 import { useProperties } from '@/hooks/useProperties';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +17,9 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
+import { InvoicePdfMenu } from '@/components/InvoicePdfMenu';
+import { InvoiceNumberDialog } from '@/components/InvoiceNumberDialog';
+import { getNextInvoiceNumber, isValidInvoiceNumber, MAX_INVOICE_NUMBER_LENGTH } from '@/lib/invoiceNumber';
 
 const SERVICE_PRESETS = [
   { label: '🛋️ Sofa Cleaning', description: 'Sofa / Upholstery Cleaning' },
@@ -32,12 +35,14 @@ interface InvoiceSectionProps {
 }
 
 export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
-  const { invoices, isLoading, createInvoice, toggleStatus, deleteInvoice } = useInvoices(userId);
+  const { invoices, isLoading, createInvoice, toggleStatus, updateInvoiceNumber, deleteInvoice } = useInvoices(userId);
   const { properties } = useProperties(userId);
   const navigate = useNavigate();
   const [showForm, setShowForm] = useState(false);
+  const [editingInvoice, setEditingInvoice] = useState<Invoice | null>(null);
 
   // Form state
+  const [invoiceNumber, setInvoiceNumber] = useState('');
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
   const [clientAddress, setClientAddress] = useState('');
@@ -97,6 +102,7 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
   const grandTotal = subtotal + tax - discount;
 
   const resetForm = () => {
+    setInvoiceNumber('');
     setClientName(''); setClientEmail(''); setClientAddress(''); setClientPhone('');
     setServiceDate(undefined); setDueDate(undefined);
     setNotes('Thank you for choosing Maison Pur and supporting sustainable practices that care for your home and the planet!');
@@ -104,13 +110,17 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
     setShowForm(false);
   };
 
+  const toggleForm = () => {
+    if (!showForm) setInvoiceNumber(getNextInvoiceNumber(invoices));
+    setShowForm(!showForm);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!clientName.trim() || lineItems.length === 0) {
-      toast.error('Please add a client name and at least one service.');
+    if (!clientName.trim() || lineItems.length === 0 || !isValidInvoiceNumber(invoiceNumber)) {
+      toast.error('Please add an invoice number, client name and at least one service.');
       return;
     }
-    const invoiceNumber = `MP-${new Date().getFullYear()}-${String(invoices.length + 1).padStart(3, '0')}`;
     createInvoice.mutate(
       {
         client_name: clientName.trim(),
@@ -127,7 +137,7 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
           return `${format(new Date(dates[0]! + 'T12:00:00'), 'MMM dd')} – ${format(new Date(dates[dates.length - 1]! + 'T12:00:00'), 'MMM dd, yyyy')}`;
         })(),
         due_date: dueDate ? format(dueDate, 'yyyy-MM-dd') : '',
-        invoice_number: invoiceNumber,
+        invoice_number: invoiceNumber.trim(),
         line_items: lineItems,
         notes: notes.trim(),
         discount,
@@ -159,7 +169,7 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
             <p className="text-[11px] text-muted-foreground">{invoices.length} total · ${totalRevenue.toFixed(0)} earned</p>
           </div>
         </div>
-        <Button size="sm" onClick={() => setShowForm(!showForm)} className="rounded-xl h-9 gap-1.5">
+        <Button size="sm" onClick={toggleForm} className="rounded-xl h-9 gap-1.5">
           {showForm ? <X size={15} /> : <Plus size={15} />}
           {showForm ? 'Cancel' : 'New Invoice'}
         </Button>
@@ -211,6 +221,21 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
                     <Input value={clientPhone} onChange={e => setClientPhone(e.target.value)} placeholder="+1 (941) 000-0000" className="h-10 rounded-xl bg-card/50 border-border/50" />
                   </div>
                 </div>
+              </div>
+
+              {/* Section: Invoice Number */}
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-primary mb-3">Invoice Number</p>
+                <Label htmlFor="new-invoice-number" className="text-xs text-muted-foreground">Customize the number shown to your client</Label>
+                <Input
+                  id="new-invoice-number"
+                  value={invoiceNumber}
+                  onChange={e => setInvoiceNumber(e.target.value)}
+                  maxLength={MAX_INVOICE_NUMBER_LENGTH}
+                  required
+                  className="mt-1 h-10 rounded-xl bg-card/50 border-border/50 font-mono"
+                  placeholder="MP-2026-001"
+                />
               </div>
 
               {/* Section: Due Date */}
@@ -397,7 +422,7 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
                   key={inv.id}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-card/30 border border-border/30 hover:border-border/60 transition-colors"
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3.5 rounded-xl bg-card/30 border border-border/30 hover:border-border/60 transition-colors"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
@@ -411,13 +436,17 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
                       ${Number(inv.amount).toFixed(2)} · {format(new Date(inv.created_at), 'MMM dd')}
                     </p>
                   </div>
-                  <div className="flex items-center gap-0.5 ml-2">
+                  <div className="flex items-center justify-end gap-0.5 sm:ml-2 w-full sm:w-auto mt-2 sm:mt-0">
                     <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => toggleStatus.mutate({ id: inv.id, currentStatus: inv.status })} title="Toggle status">
                       {inv.status === 'paid' ? <Clock size={14} /> : <CheckCircle size={14} />}
                     </Button>
                     <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => copyLink(inv.public_token)} title="Copy public link">
                       <Copy size={14} />
                     </Button>
+                    <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => setEditingInvoice(inv)} title="Edit invoice number" aria-label={`Edit number for ${inv.invoice_number || inv.client_name}`}>
+                      <Pencil size={14} />
+                    </Button>
+                    <InvoicePdfMenu invoice={inv} />
                     <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => window.open(appUrl(`/invoice/${inv.public_token}`), '_blank')} title="View invoice">
                       <ExternalLink size={14} />
                     </Button>
@@ -437,6 +466,18 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
           )}
         </>
       )}
+      <InvoiceNumberDialog
+        invoice={editingInvoice}
+        isPending={updateInvoiceNumber.isPending}
+        onClose={() => setEditingInvoice(null)}
+        onSave={(number) => {
+          if (!editingInvoice) return;
+          updateInvoiceNumber.mutate(
+            { id: editingInvoice.id, invoiceNumber: number },
+            { onSuccess: () => setEditingInvoice(null) },
+          );
+        }}
+      />
     </motion.div>
   );
 };

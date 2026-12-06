@@ -111,6 +111,22 @@ export function useInvoices(userId?: string) {
     onError: () => toast.error('Failed to update status'),
   });
 
+  const updateInvoiceNumber = useMutation({
+    mutationFn: async ({ id, invoiceNumber }: { id: string; invoiceNumber: string }) => {
+      const { error } = await supabase
+        .from('invoices')
+        .update({ invoice_number: invoiceNumber })
+        .eq('id', id)
+        .eq('user_id', userId!);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['invoices', userId] });
+      toast.success('Invoice number updated!');
+    },
+    onError: () => toast.error('Failed to update invoice number'),
+  });
+
   const deleteInvoice = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('invoices').delete().eq('id', id);
@@ -123,7 +139,7 @@ export function useInvoices(userId?: string) {
     onError: () => toast.error('Failed to delete invoice'),
   });
 
-  return { invoices, isLoading, createInvoice, toggleStatus, deleteInvoice };
+  return { invoices, isLoading, createInvoice, toggleStatus, updateInvoiceNumber, deleteInvoice };
 }
 
 export function usePublicInvoice(token?: string) {

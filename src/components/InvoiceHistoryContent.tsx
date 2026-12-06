@@ -4,9 +4,12 @@ import { motion } from 'framer-motion';
 import { useInvoices } from '@/hooks/useInvoices';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Copy, Trash2, CheckCircle, Clock, ExternalLink, DollarSign, TrendingUp, FileText, AlertTriangle } from 'lucide-react';
-import { format } from 'date-fns';
+import { Copy, Trash2, CheckCircle, Clock, ExternalLink, DollarSign, TrendingUp, FileText, AlertTriangle, Pencil } from 'lucide-react';
+import { format, parseISO } from 'date-fns';
 import { toast } from 'sonner';
+import { InvoicePdfMenu } from '@/components/InvoicePdfMenu';
+import { InvoiceNumberDialog } from '@/components/InvoiceNumberDialog';
+import type { Invoice } from '@/hooks/useInvoices';
 
 interface InvoiceHistoryContentProps {
   userId?: string;
@@ -15,14 +18,15 @@ interface InvoiceHistoryContentProps {
 const isOverdue = (inv: { status: string; due_date: string }) => {
   if (inv.status === 'paid') return false;
   if (!inv.due_date) return false;
-  return new Date(inv.due_date) < new Date();
+  return parseISO(inv.due_date) < new Date();
 };
 
 type FilterType = 'all' | 'pending' | 'paid' | 'overdue';
 
 export default function InvoiceHistoryContent({ userId }: InvoiceHistoryContentProps) {
-  const { invoices, isLoading, toggleStatus, deleteInvoice } = useInvoices(userId);
+  const { invoices, isLoading, toggleStatus, updateInvoiceNumber, deleteInvoice } = useInvoices(userId);
   const [filter, setFilter] = useState<FilterType>('all');
+  const [editingInvoice, setEditingInvoice] = useState<Invoice | null>(null);
 
   const overdueInvoices = invoices.filter(isOverdue);
   const pendingOnly = invoices.filter(i => i.status === 'pending' && !isOverdue(i));
@@ -133,20 +137,24 @@ export default function InvoiceHistoryContent({ userId }: InvoiceHistoryContentP
                   <p className="text-lg font-bold text-foreground shrink-0">${Number(inv.amount).toFixed(2)}</p>
                 </div>
 
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                   <div className="text-[11px] text-muted-foreground">
                     {format(new Date(inv.created_at), 'MMM dd, yyyy')}
-                    {inv.due_date && ` · Due ${format(new Date(inv.due_date), 'MMM dd')}`}
+                    {inv.due_date && ` · Due ${format(parseISO(inv.due_date), 'MMM dd')}`}
                     {inv.line_items?.length > 0 && ` · ${inv.line_items.length} service${inv.line_items.length !== 1 ? 's' : ''}`}
                   </div>
-                  <div className="flex items-center gap-0.5">
+                  <div className="flex items-center gap-0.5 self-end mt-2 sm:mt-0">
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => toggleStatus.mutate({ id: inv.id, currentStatus: inv.status })}>
                       {inv.status === 'paid' ? <Clock size={13} /> : <CheckCircle size={13} />}
                     </Button>
-                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => copyLink(inv.public_token)}>
+                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => copyLink(inv.public_token)} title="Copy public link">
                       <Copy size={13} />
                     </Button>
-                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(appUrl(`/invoice/${inv.public_token}`), '_blank')}>
+                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => setEditingInvoice(inv)} title="Edit invoice number" aria-label={`Edit number for ${inv.invoice_number || inv.client_name}`}>
+                      <Pencil size={13} />
+                    </Button>
+                    <InvoicePdfMenu invoice={inv} />
+                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(appUrl(`/invoice/${inv.public_token}`), '_blank')} title="View invoice">
                       <ExternalLink size={13} />
                     </Button>
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg text-destructive hover:text-destructive" onClick={() => deleteInvoice.mutate(inv.id)}>
@@ -159,6 +167,18 @@ export default function InvoiceHistoryContent({ userId }: InvoiceHistoryContentP
           })}
         </div>
       )}
+      <InvoiceNumberDialog
+        invoice={editingInvoice}
+        isPending={updateInvoiceNumber.isPending}
+        onClose={() => setEditingInvoice(null)}
+        onSave={(invoiceNumber) => {
+          if (!editingInvoice) return;
+          updateInvoiceNumber.mutate(
+            { id: editingInvoice.id, invoiceNumber },
+            { onSuccess: () => setEditingInvoice(null) },
+          );
+        }}
+      />
     </>
   );
 }
