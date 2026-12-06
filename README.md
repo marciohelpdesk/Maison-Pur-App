@@ -34,7 +34,7 @@ Outros comandos:
 | `VITE_SUPABASE_URL` | URL do projeto Supabase |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | chave **pública** (anon/publishable) |
 | `VITE_SUPABASE_PROJECT_ID` | id do projeto Supabase |
-| `VITE_APP_URL` | domínio público do app, usado nos links compartilhados (opcional; padrão `https://maisonpur.lovable.app`) |
+| `VITE_APP_URL` | domínio público do app, usado nos links compartilhados (opcional; padrão `https://maisonpur.app`) |
 
 Nunca coloque a chave `service_role` / `sb_secret_...` em variáveis `VITE_`: elas vão para o navegador de qualquer visitante.
 
