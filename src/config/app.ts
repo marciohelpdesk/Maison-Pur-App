@@ -4,10 +4,10 @@
  *
  * Defina VITE_APP_URL no ambiente de deploy (ex.: https://app.maisonpur.com)
  * para trocar de domínio sem mexer no código. Sem a variável, mantém o
- * domínio atual do Lovable.
+ * domínio próprio https://maisonpur.app.
  */
 export const APP_URL: string = (
-  import.meta.env.VITE_APP_URL || 'https://maisonpur.lovable.app'
+  import.meta.env.VITE_APP_URL || 'https://maisonpur.app'
 ).replace(/\/+$/, '');
 
 /** Monta um link público completo, ex.: appUrl(`/invoice/${token}`) */
