@@ -6,7 +6,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-const APP_URL = "https://maisonpur.lovable.app";
+const APP_URL = (Deno.env.get("APP_URL") ?? "https://maisonpur.lovable.app").replace(/\/+$/, "");
 const OG_IMAGE = "https://i.ibb.co/1Yh2WJjw/Branding.png";
 
 Deno.serve(async (req) => {

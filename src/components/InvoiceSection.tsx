@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, Plus, Copy, Trash2, CheckCircle, Clock, X, CalendarIcon, ExternalLink, ChevronRight, DollarSign, Receipt } from 'lucide-react';
@@ -137,7 +138,7 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
   };
 
   const copyLink = (token: string) => {
-    navigator.clipboard.writeText(`https://maisonpur.lovable.app/invoice/${token}?v=${Date.now()}`);
+    navigator.clipboard.writeText(appUrl(`/invoice/${token}?v=${Date.now()}`));
     toast.success('Invoice link copied!');
   };
 
@@ -417,7 +418,7 @@ export const InvoiceSection = ({ userId }: InvoiceSectionProps) => {
                     <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => copyLink(inv.public_token)} title="Copy public link">
                       <Copy size={14} />
                     </Button>
-                    <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => window.open(`https://maisonpur.lovable.app/invoice/${inv.public_token}`, '_blank')} title="View invoice">
+                    <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg" onClick={() => window.open(appUrl(`/invoice/${inv.public_token}`), '_blank')} title="View invoice">
                       <ExternalLink size={14} />
                     </Button>
                     <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg text-destructive hover:text-destructive" onClick={() => deleteInvoice.mutate(inv.id)} title="Delete">

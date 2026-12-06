@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { useReports, CleaningReport } from '@/hooks/useReports';
@@ -105,7 +106,7 @@ export default function Reports() {
   };
 
   const getShareUrl = (report: CleaningReport) => {
-    return `https://maisonpur.lovable.app/r/${report.public_token}?v=${Date.now()}`;
+    return appUrl(`/r/${report.public_token}?v=${Date.now()}`);
   };
 
   const handleCopyLink = async (report: CleaningReport) => {

@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -94,7 +95,7 @@ export default function WalkthroughView() {
   };
 
   const copyLink = (token: string) => {
-    navigator.clipboard.writeText(`https://maisonpur.lovable.app/walkthrough/${token}`);
+    navigator.clipboard.writeText(appUrl(`/walkthrough/${token}`));
     toast.success('Public link copied!');
   };
 

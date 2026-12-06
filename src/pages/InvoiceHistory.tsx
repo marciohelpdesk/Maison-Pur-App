@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -22,7 +23,7 @@ export default function InvoiceHistory() {
   const totalAll = totalPaid + totalPending;
 
   const copyLink = (token: string) => {
-    navigator.clipboard.writeText(`https://maisonpur.lovable.app/invoice/${token}?v=${Date.now()}`);
+    navigator.clipboard.writeText(appUrl(`/invoice/${token}?v=${Date.now()}`));
     toast.success('Invoice link copied!');
   };
 

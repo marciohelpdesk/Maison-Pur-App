@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -185,7 +186,7 @@ export const PropertySuppliesPanel = ({ property, userId }: Props) => {
 
 
   const copyLink = (token: string) => {
-    const url = `https://maisonpur.lovable.app/supplies/${token}`;
+    const url = appUrl(`/supplies/${token}`);
     navigator.clipboard.writeText(url);
     toast.success('Link copied');
   };

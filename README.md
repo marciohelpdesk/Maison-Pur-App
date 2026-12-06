@@ -1,73 +1,65 @@
-# Welcome to your Lovable project
+# Maison Pur – Cleaning Service
 
-## Project info
+App de gestão da Maison Pur: agenda, propriedades, execução de limpezas com checklist e fotos, relatórios públicos, estimates, invoices, despesas, suprimentos e equipe.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Stack: **React 18 + Vite + TypeScript + Tailwind/shadcn**, backend **Supabase** (Auth, Postgres com RLS, Storage e Edge Functions).
 
-## How can I edit this code?
+Hoje o código é sincronizado com o Lovable (projeto *Pur - Cleaning Service*), mas ele **não depende do Lovable para rodar**: é um app Vite comum que pode ser editado e publicado em qualquer lugar.
 
-There are several ways of editing your application.
+## Rodar no seu computador
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requisitos: Node.js 20+ e npm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+git clone https://github.com/marciohelpdesk/Maison-Pur-App.git
+cd Maison-Pur-App
+cp .env.example .env   # preencha com a URL e a chave pública do Supabase
+npm install
+npm run dev            # abre em http://localhost:8080
 ```
 
-**Edit a file directly in GitHub**
+Outros comandos:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Comando | O que faz |
+| --- | --- |
+| `npm run build` | gera a versão de produção em `dist/` |
+| `npm run preview` | serve o `dist/` localmente |
+| `npm test` | roda os testes (Vitest) |
+| `npm run lint` | roda o ESLint |
 
-**Use GitHub Codespaces**
+## Variáveis de ambiente
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Variável | Para quê |
+| --- | --- |
+| `VITE_SUPABASE_URL` | URL do projeto Supabase |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | chave **pública** (anon/publishable) |
+| `VITE_SUPABASE_PROJECT_ID` | id do projeto Supabase |
+| `VITE_APP_URL` | domínio público do app, usado nos links compartilhados (opcional; padrão `https://maisonpur.lovable.app`) |
 
-## What technologies are used for this project?
+Nunca coloque a chave `service_role` / `sb_secret_...` em variáveis `VITE_`: elas vão para o navegador de qualquer visitante.
 
-This project is built with:
+Nas Edge Functions, defina o secret `APP_URL` com o mesmo domínio para que os links de compartilhamento apontem para o lugar certo.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Publicar fora do Lovable
 
-## How can I deploy this project?
+O app é um site estático (SPA). Já incluímos a configuração de rotas para:
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+- **Vercel** (`vercel.json`): importe o repositório, framework *Vite*, adicione as variáveis acima.
+- **Netlify / Cloudflare Pages** (`public/_redirects`): build `npm run build`, pasta `dist`.
 
-## Can I connect a custom domain to my Lovable project?
+Depois, aponte seu domínio e atualize `VITE_APP_URL` e o secret `APP_URL`.
 
-Yes, you can!
+## Banco de dados e Edge Functions
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- Migrações SQL: `supabase/migrations/`
+- Edge Functions: `supabase/functions/` (`share-*`, `ical-feed`, `invite-team-member`, `push-notifications`)
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Com a [Supabase CLI](https://supabase.com/docs/guides/cli) e acesso ao projeto:
+
+```sh
+supabase link --project-ref <id-do-projeto>
+supabase db push                 # aplica migrações
+supabase functions deploy        # publica as Edge Functions
+```
+
+Enquanto o backend estiver no **Lovable Cloud**, ele é gerenciado pelo workspace do Lovable (e pausa se os créditos acabarem). Veja o plano de migração para um Supabase próprio no relatório de auditoria.

@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import jsPDF from 'jspdf';
 import { Job, InventoryItem, DamageReport, ChecklistSection, LostAndFoundItem } from '@/types';
 import { BRAND_LOGO_URL } from '@/lib/brand';
@@ -819,7 +820,7 @@ class PremiumReportGenerator {
 
     // Build dossier URL from publicToken
     if (data.publicToken) {
-      this.dossierUrl = `https://maisonpur.lovable.app/r/${data.publicToken}`;
+      this.dossierUrl = appUrl(`/r/${data.publicToken}`);
     }
 
     const { job, inventory, lostAndFound } = data;

@@ -1,3 +1,4 @@
+import { appUrl } from '@/config/app';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInvoices } from '@/hooks/useInvoices';
@@ -37,7 +38,7 @@ export default function InvoiceHistoryContent({ userId }: InvoiceHistoryContentP
   const totalOverdue = overdueInvoices.reduce((s, i) => s + Number(i.amount), 0);
 
   const copyLink = (token: string) => {
-    navigator.clipboard.writeText(`https://maisonpur.lovable.app/invoice/${token}?v=${Date.now()}`);
+    navigator.clipboard.writeText(appUrl(`/invoice/${token}?v=${Date.now()}`));
     toast.success('Invoice link copied!');
   };
 
@@ -145,7 +146,7 @@ export default function InvoiceHistoryContent({ userId }: InvoiceHistoryContentP
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => copyLink(inv.public_token)}>
                       <Copy size={13} />
                     </Button>
-                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(`https://maisonpur.lovable.app/invoice/${inv.public_token}`, '_blank')}>
+                    <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg" onClick={() => window.open(appUrl(`/invoice/${inv.public_token}`), '_blank')}>
                       <ExternalLink size={13} />
                     </Button>
                     <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg text-destructive hover:text-destructive" onClick={() => deleteInvoice.mutate(inv.id)}>
